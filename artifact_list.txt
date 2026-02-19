@@ -1,0 +1,11 @@
+# ORDER OF VOLATILITY: HIGH
+# 1. Network Connections (The Beacons)
+/proc/net/tcp
+/proc/net/udp
+# 2. Process Information (The Ghosts)
+/proc/[pid]/cmdline
+/proc/[pid]/environ
+/proc/[pid]/maps
+# 3. System State
+/proc/uptime
+/proc/version
