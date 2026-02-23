@@ -49,7 +49,7 @@ for pid_dir in /proc/[0-9]*; do
 
     # Grab Memory Maps
     if [[ -r "${pid_dir}/maps" ]]; then
-      cat "${pid_dir}/maps" 2>/dev/null > "${pid_out}/maps.txt" || true
+      cat "${pid_dir}/maps" > "${pid_out}/maps.txt" 2>/dev/null || true
     fi
   fi
 done

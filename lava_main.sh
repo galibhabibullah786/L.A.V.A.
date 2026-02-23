@@ -30,5 +30,6 @@ echo "[*] Output Directory Secured: ${OUTPUT_DIR}" | tee -a "${LOG_FILE}"
 # MODULE LOADER
 echo "[*] Loading Modules..." | tee -a "${LOG_FILE}"
 source ./modules/seizure.sh
+source ./modules/chronos.sh
 
 echo "[+] Mission Complete. Data secured in ${OUTPUT_DIR}"
