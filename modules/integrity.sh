@@ -80,20 +80,20 @@ validate_passphrase_strength() {
 
   # Check for at least one uppercase letter
   # =~ is regular expression match operator
-  if [[ ! "${passphrase}" =~ [A-Z] ]]; then
+  if [[ ! "${passphrase}" =~ [[:upper:]] ]]; then
     errors+=("Needs uppercase letter")
   fi
 
   # Check for at least one lowercase letter
-  [[ ! "${passphrase}" =~ [a-z] ]] \
+  [[ ! "${passphrase}" =~ [[:lower:]] ]] \
     && errors+=("Needs lowercase letter")
 
   # Check for at least one digit
-  [[ ! "${passphrase}" =~ [0-9] ]] \
+  [[ ! "${passphrase}" =~ [[:digit:]] ]] \
     && errors+=("Needs digit")
 
   # Check for at least one special character
-  [[ ! "${passphrase}" =~ [^a-zA-Z0-9] ]] \
+  [[ ! "${passphrase}" =~ [^[:alnum:]] ]] \
     && errors+=("Needs special character")
 
   if (( ${#errors[@]} > 0 )); then
